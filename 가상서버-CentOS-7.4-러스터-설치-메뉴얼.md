@@ -280,6 +280,7 @@ MDS1 서버 설치 방법과 동일하다.
     tcp        0      0 192.168.56.121:1022     192.168.56.120:988      ESTABLISHED
 
 client1는 mds1과 oss1 과 각각 3개의 커넥션이 연결됨
+
     client1# netstat -ant | grep 988
     tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN     
     tcp        0      0 192.168.56.122:1021     192.168.56.121:988      ESTABLISHED
