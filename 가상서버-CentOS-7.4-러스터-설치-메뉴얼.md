@@ -232,6 +232,7 @@ MDS1 서버 설치 방법과 동일하다.
     /dev/sdb1      lustre   40G   50M   37G   1% /mnt/ost1
 
 이때 mds1 에서 988 포트 상태를 보면 세션이 연결된다.
+
     mds1# netstat -ant | grep 988
     tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN     
     tcp        0      0 192.168.56.120:988      192.168.56.121:1023     ESTABLISHED
@@ -257,6 +258,7 @@ MDS1 서버 설치 방법과 동일하다.
 
 
 이때 mds1 의 988 포트를 보면 oss1 와 client1 과 각각 3개의 커넥션으로 연결
+
     mds1# netstat -ant | grep 988
     tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN     
     tcp        0      0 192.168.56.120:988      192.168.56.121:1023     ESTABLISHED
@@ -307,65 +309,69 @@ client1 에서
 ## OSS2를 추가하기
 
 호스트명 바꾸기
-echo "oss2" > /etc/hostname ; hostname oss2
+
+    echo "oss2" > /etc/hostname ; hostname oss2
 
 설치
-yum localinstall ........
+
+    yum localinstall ........
 
 재부팅
-reboot
-uname -r
 
-echo "exclude=kernel*" >> /etc/yum.conf
+    reboot
+    uname -r
 
-cat >> /etc/hosts <<EOS
-192.168.56.120  mds1
-192.168.56.121  oss1
-192.168.56.122  client1
-EOS
+    echo "exclude=kernel*" >> /etc/yum.conf
+
+    cat >> /etc/hosts <<EOS
+    192.168.56.120  mds1
+    192.168.56.121  oss1
+    192.168.56.122  client1
+    EOS
 
 
-mkfs.lustre --fsname=mylustre --ost  --mgsnode=mds1@tcp --index=1 --reformat /dev/sdb1
-   Permanent disk data:
-Target:     mylustre:OST0001
-Index:      1
-Lustre FS:  mylustre
-Mount type: ldiskfs
-Flags:      0x62
+    mkfs.lustre --fsname=mylustre --ost  --mgsnode=mds1@tcp --index=1 --reformat /dev/sdb1
+       Permanent disk data:
+    Target:     mylustre:OST0001
+    Index:      1
+    Lustre FS:  mylustre
+    Mount type: ldiskfs
+    Flags:      0x62
               (OST first_time update )
-Persistent mount opts: ,errors=remount-ro
-Parameters: mgsnode=192.168.56.120@tcp
-
-device size = 40959MB
-formatting backing filesystem ldiskfs on /dev/sdb1
+    Persistent mount opts: ,errors=remount-ro
+    Parameters: mgsnode=192.168.56.120@tcp
+    device size = 40959MB
+    formatting backing filesystem ldiskfs on /dev/sdb1
 	target name   mylustre:OST0001
 	4k blocks     10485504
 	options        -J size=400 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,huge_file,flex_bg -G 256 -E resize="4290772992",lazy_journal_init -F
-mkfs_cmd = mke2fs -j -b 4096 -L mylustre:OST0001  -J size=400 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,huge_file,flex_bg -G 256 -E resize="4290772992",lazy_journal_init -F /dev/sdb1 10485504
-Writing CONFIGS/mountdata
+    mkfs_cmd = mke2fs -j -b 4096 -L mylustre:OST0001  -J size=400 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,huge_file,flex_bg -G 256 -E resize="4290772992",lazy_journal_init -F /dev/sdb1 10485504
+    Writing CONFIGS/mountdata
 
-mkdir /mnt/ost2
-mount -t lustre /dev/sdb1 /mnt/ost2
-mount.lustre: increased /sys/block/sdb/queue/max_sectors_kb from 512 to 16384
-mount.lustre: change scheduler of /sys/block/sdb/queue/scheduler from cfq to deadline
 
-df -hT /mnt/ost2
-Filesystem     Type    Size  Used Avail Use% Mounted on
-/dev/sdb1      lustre   40G   50M   37G   1% /mnt/ost2
+    mkdir /mnt/ost2
+    mount -t lustre /dev/sdb1 /mnt/ost2
+    mount.lustre: increased /sys/block/sdb/queue/max_sectors_kb from 512 to 16384
+    mount.lustre: change scheduler of /sys/block/sdb/queue/scheduler from cfq to deadline
+
+
+    df -hT /mnt/ost2
+    Filesystem     Type    Size  Used Avail Use% Mounted on
+    /dev/sdb1      lustre   40G   50M   37G   1% /mnt/ost2
 
 ## 유틸리티 사용법
 
 MDT, OST 사용량 보기
- lfs df
-UUID                   1K-blocks        Used   Available Use% Mounted on
-mylustre-MDT0000_UUID    23299672       56460    21147704   0% /lustre[MDT:0]
-mylustre-OST0000_UUID    40900416     3050216    35736716   8% /lustre[OST:0]
-mylustre-OST0001_UUID    40900416     1050208    37736724   3% /lustre[OST:1]
 
-filesystem_summary:     81800832     4100424    73473440   5% /lustre
-
+     lfs df
+    UUID                   1K-blocks        Used   Available Use% Mounted on
+    mylustre-MDT0000_UUID    23299672       56460    21147704   0% /lustre[MDT:0]
+    mylustre-OST0000_UUID    40900416     3050216    35736716   8% /lustre[OST:0]
+    mylustre-OST0001_UUID    40900416     1050208    37736724   3% /lustre[OST:1]
+    filesystem_summary:     81800832     4100424    73473440   5% /lustre
 
 ## 참고 사이트
+
 http://www.guldmyr.com/blog/setup-a-3-node-lustre-filesystem/
 http://www.whamcloud.com/ --> https://www.intel.com/content/www/us/en/homepage.html
 https://wiki.hpdd.intel.com/display/PUB/Create+and+Mount+a+Lustre+Filesystem
