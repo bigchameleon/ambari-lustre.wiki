@@ -3,6 +3,8 @@
 VirtualBox에서 가상서버로 리눅스 3대를 설치한다.
 설치한 리눅스 버전은 CentOS 7.4 (64비트)로 설치한다.
 
+***
+
 ## 가. 가상머신 설정관련 주의 사항
 
 ### 네트워크 인터페이스의 이름을 eth0, eth1 으로 바꿔준다.
@@ -16,6 +18,8 @@ grub 에서 바이오스장치이름을 네트워크 인터페이스 이름으�
 grub2 재 생성 ( grub2-mkconfig -o /boot/grub2/grub.cfg )
 
 네트워크 인터페이스 파일 변경 ( cd /etc/sysconfig/network-scripts/ ; mv ifcfg-enp0s3 ifcfg-eth0 )
+
+
 
 ### NIC이 2개 이상일때 순서
 
@@ -32,6 +36,8 @@ lustre 는 디폴트로 맨 첫번째 랜카드를 통하여 통신을 하다고
 ### firewall 서비스는 중지하여 준다.
 systemctl  stop firewalld ;  systemctl  disable firewalld
 
+
+***
 
 ## 나. 러스터 설치 파일 다운 받기
 
@@ -84,8 +90,9 @@ clietn1#
 
 `echo "client1" > /etc/hostname  ; hostname client1`
 
+***
 
-## MDS1 서버 설치
+## 다. MDS1 서버 설치
 
 debuginfo 와 devel 패키지를 제외한 나머지를 다 설치함
 
@@ -128,12 +135,12 @@ debuginfo 와 devel 패키지를 제외한 나머지를 다 설치함
     lnetctl net show
 
 
-## OSS1 서버 설치
+## 라. OSS1 서버 설치
 
 MDS1 서버 설치 방법과 동일하다.
 
 
-## MDS 파일 시스템 만들어 주기
+## 마. MDS 파일 시스템 만들어 주기
 
 커널 모듈 올려주기
 
@@ -178,7 +185,7 @@ MDS1 서버 설치 방법과 동일하다.
     lctl list_nids
     192.168.56.120@tcp
 
-## OST 파일 시스템 만들어 주기
+## 바. OST 파일 시스템 만들어 주기
 
 커널 모듈 올려주기
     modprobe lustre
@@ -240,7 +247,7 @@ MDS1 서버 설치 방법과 동일하다.
     tcp        0      0 192.168.56.120:988      192.168.56.121:1022     ESTABLISHED
 
 
-## 클라이언트 설치하기
+## 사. 클라이언트 설치하기
 
     yum localinstall -y    \
         lustre-client-2.10.1-1.el7.x86_64.rpm \
@@ -290,7 +297,7 @@ client1는 mds1과 oss1 과 각각 3개의 커넥션이 연결됨
     tcp        0      0 192.168.56.122:1023     192.168.56.121:988      ESTABLISHED
     tcp        0      0 192.168.56.122:1023     192.168.56.120:988      ESTABLISHED
 
-## 재부팅 후에도 자동으로 마운트 되도록 하려면
+## 아. 재부팅 후에도 자동으로 마운트 되도록 하려면
 
 /etc/fstab 에 등록한다.
 
@@ -307,7 +314,7 @@ client1 에서
     mds1@tcp:/mylustre  /lustre  lustre defaults,_netdev 0 0
 
 
-## OSS2를 추가하기
+## 자. OSS2를 추가하기
 
 호스트명 바꾸기
 
