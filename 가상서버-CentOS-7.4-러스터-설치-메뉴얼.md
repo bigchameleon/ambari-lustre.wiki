@@ -89,51 +89,51 @@ clietn1#
 
 debuginfo 와 devel 패키지를 제외한 나머지를 다 설치함
 
-yum localinstall -y \
-   e2fsprogs-1.42.13.wc6-7.el7.x86_64.rpm \
-   e2fsprogs-libs-1.42.13.wc6-7.el7.x86_64.rpm \
-   e2fsprogs-static-1.42.13.wc6-7.el7.x86_64.rpm \
-   kernel-3.10.0-693.2.2.el7_lustre.x86_64.rpm \
-   kernel-tools-3.10.0-693.2.2.el7_lustre.x86_64.rpm \
-   kernel-tools-libs-3.10.0-693.2.2.el7_lustre.x86_64.rpm \
-   kmod-lustre-2.10.1-1.el7.x86_64.rpm \
-   kmod-lustre-osd-ldiskfs-2.10.1-1.el7.x86_64.rpm  \
-   kmod-lustre-tests-2.10.1-1.el7.x86_64.rpm \
-   libcom_err-1.42.13.wc6-7.el7.x86_64.rpm \
-   libnvpair1-0.7.1-1.el7.x86_64.rpm \
-   libss-1.42.13.wc6-7.el7.x86_64.rpm \
-   libuutil1-0.7.1-1.el7.x86_64.rpm  \
-   libzpool2-0.7.1-1.el7.x86_64.rpm lustre-2.10.1-1.el7.x86_64.rpm  \
-   lustre-iokit-2.10.1-1.el7.x86_64.rpm \
-   lustre-osd-ldiskfs-mount-2.10.1-1.el7.x86_64.rpm  \
-   lustre-resource-agents-2.10.1-1.el7.x86_64.rpm \
-   perf-3.10.0-693.2.2.el7_lustre.x86_64.rpm \
-   python-perf-3.10.0-693.2.2.el7_lustre.x86_64.rpm  
+    yum localinstall -y \
+    e2fsprogs-1.42.13.wc6-7.el7.x86_64.rpm \
+    e2fsprogs-libs-1.42.13.wc6-7.el7.x86_64.rpm \
+    e2fsprogs-static-1.42.13.wc6-7.el7.x86_64.rpm \
+    kernel-3.10.0-693.2.2.el7_lustre.x86_64.rpm \
+    kernel-tools-3.10.0-693.2.2.el7_lustre.x86_64.rpm \
+    kernel-tools-libs-3.10.0-693.2.2.el7_lustre.x86_64.rpm \
+    kmod-lustre-2.10.1-1.el7.x86_64.rpm \
+    kmod-lustre-osd-ldiskfs-2.10.1-1.el7.x86_64.rpm  \
+    kmod-lustre-tests-2.10.1-1.el7.x86_64.rpm \
+    libcom_err-1.42.13.wc6-7.el7.x86_64.rpm \
+    libnvpair1-0.7.1-1.el7.x86_64.rpm \
+    libss-1.42.13.wc6-7.el7.x86_64.rpm \
+    libuutil1-0.7.1-1.el7.x86_64.rpm  \
+    libzpool2-0.7.1-1.el7.x86_64.rpm lustre-2.10.1-1.el7.x86_64.rpm  \
+    lustre-iokit-2.10.1-1.el7.x86_64.rpm \
+    lustre-osd-ldiskfs-mount-2.10.1-1.el7.x86_64.rpm  \
+    lustre-resource-agents-2.10.1-1.el7.x86_64.rpm \
+    perf-3.10.0-693.2.2.el7_lustre.x86_64.rpm \
+    python-perf-3.10.0-693.2.2.el7_lustre.x86_64.rpm  
 
-rpm -qa 'e2fs*'
-e2fsprogs-1.42.13.wc6-7.el7.x86_64
-e2fsprogs-static-1.42.13.wc6-7.el7.x86_64
-e2fsprogs-libs-1.42.13.wc6-7.el7.x86_64
+    rpm -qa 'e2fs*'
 
 서버를 재부팅한다.
-reboot
+
+    reboot
 
 부팅후 커널 버전을 확인한다.
-uname -r
-3.10.0-693.2.2.el7_lustre.x86_64
+
+    uname -r
+    3.10.0-693.2.2.el7_lustre.x86_64
 
 커널이 자동 업데이트 되지 않도록 yum.conf 에 exclude 규칙을 넣어준다.
-echo "exclude=kernel*" >> /etc/yum.conf
 
-lnetctl net show
+    echo "exclude=kernel*" >> /etc/yum.conf
+
+    lnetctl net show
 
 
-OSS1 서버 설치
+## OSS1 서버 설치
 
 MDS1 서버 설치 방법과 동일하다.
 
 
-MDS 파일 시스템 만들어 주기
+## MDS 파일 시스템 만들어 주기
 
 커널 모듈 올려주기
 modprobe lustre
@@ -178,7 +178,7 @@ tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN
 lctl list_nids
 192.168.56.120@tcp
 
-OST 파일 시스템 만들어 주기
+## OST 파일 시스템 만들어 주기
 
 커널 모듈 올려주기
 modprobe lustre
@@ -237,7 +237,7 @@ tcp        0      0 192.168.56.120:988      192.168.56.121:1021     ESTABLISHED
 tcp        0      0 192.168.56.120:988      192.168.56.121:1022     ESTABLISHED
 
 
-클라이언트 설치하기
+## 클라이언트 설치하기
 
 yum localinstall -y    \
     lustre-client-2.10.1-1.el7.x86_64.rpm \
@@ -282,7 +282,7 @@ tcp        0      0 192.168.56.122:1021     192.168.56.120:988      ESTABLISHED
 tcp        0      0 192.168.56.122:1023     192.168.56.121:988      ESTABLISHED
 tcp        0      0 192.168.56.122:1023     192.168.56.120:988      ESTABLISHED
 
-재부팅 후에도 자동으로 마운트 되도록 하려면
+## 재부팅 후에도 자동으로 마운트 되도록 하려면
 
 /etc/fstab 에 등록한다.
 
@@ -295,7 +295,8 @@ oss1 에서
 client1 에서
 mds1@tcp:/mylustre  /lustre  lustre defaults,_netdev 0 0
 
-OSS2를 추가하기
+
+## OSS2를 추가하기
 
 호스트명 바꾸기
 echo "oss2" > /etc/hostname ; hostname oss2
@@ -344,7 +345,7 @@ df -hT /mnt/ost2
 Filesystem     Type    Size  Used Avail Use% Mounted on
 /dev/sdb1      lustre   40G   50M   37G   1% /mnt/ost2
 
-유틸리티 사용법
+## 유틸리티 사용법
 
 MDT, OST 사용량 보기
  lfs df
@@ -355,7 +356,8 @@ mylustre-OST0001_UUID    40900416     1050208    37736724   3% /lustre[OST:1]
 
 filesystem_summary:     81800832     4100424    73473440   5% /lustre
 
-참고 사이트
+
+## 참고 사이트
 http://www.guldmyr.com/blog/setup-a-3-node-lustre-filesystem/
 http://www.whamcloud.com/ --> https://www.intel.com/content/www/us/en/homepage.html
 https://wiki.hpdd.intel.com/display/PUB/Create+and+Mount+a+Lustre+Filesystem
