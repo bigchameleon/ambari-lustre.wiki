@@ -136,164 +136,172 @@ MDS1 서버 설치 방법과 동일하다.
 ## MDS 파일 시스템 만들어 주기
 
 커널 모듈 올려주기
-modprobe lustre
-lsmod | egrep "lustre|lnet"
+
+    modprobe lustre
+    lsmod | egrep "lustre|lnet"
 
 /dev/sdb1 이 만들어져 있다고 가정하고 해당 블럭 파티션에 러스터 파일스템을 만들어준다.
 
-mkfs.lustre --fsname=mylustre --mdt --mgs --index=0 /dev/sdb1
-   Permanent disk data:
-Target:     mylustre:MDT0000
-Index:      0
-Lustre FS:  mylustre
-Mount type: ldiskfs
-Flags:      0x65
-              (MDT MGS first_time update )
-Persistent mount opts: user_xattr,errors=remount-ro
-Parameters:
+    mkfs.lustre --fsname=mylustre --mdt --mgs --index=0 /dev/sdb1
+       Permanent disk data:
+    Target:     mylustre:MDT0000
+    Index:      0
+    Lustre FS:  mylustre
+    Mount type: ldiskfs
+    Flags:      0x65
+                  (MDT MGS first_time update )
+    Persistent mount opts: user_xattr,errors=remount-ro
+    Parameters:
 
-device size = 40959MB
-formatting backing filesystem ldiskfs on /dev/sdb1
-	target name   mylustre:MDT0000
-	4k blocks     10485504
-	options        -J size=1638 -I 1024 -i 2560 -q -O dirdata,uninit_bg,^extents,dir_nlink,quota,huge_file,flex_bg -E lazy_journal_init -F
-mkfs_cmd = mke2fs -j -b 4096 -L mylustre:MDT0000  -J size=1638 -I 1024 -i 2560 -q -O dirdata,uninit_bg,^extents,dir_nlink,quota,huge_file,flex_bg -E lazy_journal_init -F /dev/sdb1 10485504
-Writing CONFIGS/mountdata
+    device size = 40959MB
+    formatting backing filesystem ldiskfs on /dev/sdb1
+	    target name   mylustre:MDT0000
+        	4k blocks     10485504
+	    options        -J size=1638 -I 1024 -i 2560 -q -O dirdata,uninit_bg,^extents,dir_nlink,quota,huge_file,flex_bg -E lazy_journal_init -F
+    mkfs_cmd = mke2fs -j -b 4096 -L mylustre:MDT0000  -J size=1638 -I 1024 -i 2560 -q -O dirdata,uninit_bg,^extents,dir_nlink,quota,huge_file,flex_bg -E lazy_journal_init -F /dev/sdb1 10485504
+    Writing CONFIGS/mountdata
 
-마운트 하기
+### 마운트 하기
 
-mkdir /mnt/mdt1
-mount -t lustre /dev/sdb1 /mnt/mdt1
-mount.lustre: increased /sys/block/sdb/queue/max_sectors_kb from 512 to 16384
-mount.lustre: change scheduler of /sys/block/sdb/queue/scheduler from cfq to deadline
+    mkdir /mnt/mdt1
+    mount -t lustre /dev/sdb1 /mnt/mdt1
+    mount.lustre: increased /sys/block/sdb/queue/max_sectors_kb from 512 to 16384
+    mount.lustre: change scheduler of /sys/block/sdb/queue/scheduler from cfq to deadline
 
+    df -hT /mnt/mdt1
+    Filesystem     Type    Size  Used Avail Use% Mounted on
+    /dev/sdb1      lustre   23G   56M   21G   1% /mnt/mdt1
 
-df -hT /mnt/mdt1
-Filesystem     Type    Size  Used Avail Use% Mounted on
-/dev/sdb1      lustre   23G   56M   21G   1% /mnt/mdt1
+    netstat -ant | grep 988
+    tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN   
 
-netstat -ant | grep 988
-tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN   
-
-lctl list_nids
-192.168.56.120@tcp
+    lctl list_nids
+    192.168.56.120@tcp
 
 ## OST 파일 시스템 만들어 주기
 
 커널 모듈 올려주기
-modprobe lustre
-lsmod | egrep "lustre|lnet"
-lustre                829888  0 
-lmv                   217543  1 lustre
-mdc                   187889  1 lustre
-lov                   300850  1 lustre
-ptlrpc               2231427  10 fid,fld,lmv,mdc,lov,mgc,ost,osd_ldiskfs,lquota,lustre
-obdclass             1899919  11 fid,fld,lmv,mdc,lov,mgc,ost,osd_ldiskfs,lquota,lustre,ptlrpc
-lnet                  484580  5 mgc,lustre,obdclass,ptlrpc,ksocklnd
-libcfs                415815  14 fid,fld,lmv,mdc,lov,mgc,ost,osd_ldiskfs,lnet,lquota,lustre,obdclass,ptlrpc,ksocklnd
+    modprobe lustre
+    lsmod | egrep "lustre|lnet"
+    lustre                829888  0 
+    lmv                   217543  1 lustre
+    mdc                   187889  1 lustre
+    lov                   300850  1 lustre
+    ptlrpc               2231427  10 fid,fld,lmv,mdc,lov,mgc,ost,osd_ldiskfs,lquota,lustre
+    obdclass             1899919  11 fid,fld,lmv,mdc,lov,mgc,ost,osd_ldiskfs,lquota,lustre,ptlrpc
+    lnet                  484580  5 mgc,lustre,obdclass,ptlrpc,ksocklnd
+    libcfs                415815  14 fid,fld,lmv,mdc,lov,mgc,ost,osd_ldiskfs,lnet,lquota,lustre,obdclass,ptlrpc,ksocklnd
 
-modprobe ost
-lsmod | egrep "ost"
-ost                    14778  0 
-ptlrpc               2231427  10 fid,fld,lmv,mdc,lov,mgc,ost,osd_ldiskfs,lquota,lustre
-obdclass             1899919  11 fid,fld,lmv,mdc,lov,mgc,ost,osd_ldiskfs,lquota,lustre,ptlrpc
-libcfs                415815  14 fid,fld,lmv,mdc,lov,mgc,ost,osd_ldiskfs,lnet,lquota,lustre,obdclass,ptlrpc,ksocklnd
 
-mkfs.lustre --fsname=mylustre --ost  --mgsnode=mds1@tcp --index=0 --reformat /dev/sdb1
-   Permanent disk data:
-Target:     mylustre:OST0000
-Index:      0
-Lustre FS:  mylustre
-Mount type: ldiskfs
-Flags:      0x62
+    modprobe ost
+    lsmod | egrep "ost"
+    ost                    14778  0 
+    ptlrpc               2231427  10 fid,fld,lmv,mdc,lov,mgc,ost,osd_ldiskfs,lquota,lustre
+    obdclass             1899919  11 fid,fld,lmv,mdc,lov,mgc,ost,osd_ldiskfs,lquota,lustre,ptlrpc
+    libcfs                415815  14 fid,fld,lmv,mdc,lov,mgc,ost,osd_ldiskfs,lnet,lquota,lustre,obdclass,ptlrpc,ksocklnd
+
+
+    mkfs.lustre --fsname=mylustre --ost  --mgsnode=mds1@tcp --index=0 --reformat /dev/sdb1
+       Permanent disk data:
+    Target:     mylustre:OST0000
+    Index:      0
+    Lustre FS:  mylustre
+    Mount type: ldiskfs
+    Flags:      0x62
               (OST first_time update )
-Persistent mount opts: ,errors=remount-ro
-Parameters: mgsnode=192.168.56.120@tcp
-
-device size = 40959MB
-formatting backing filesystem ldiskfs on /dev/sdb1
+    Persistent mount opts: ,errors=remount-ro
+    Parameters: mgsnode=192.168.56.120@tcp
+    device size = 40959MB
+    formatting backing filesystem ldiskfs on /dev/sdb1
 	target name   mylustre:OST0000
 	4k blocks     10485504
 	options        -J size=400 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,huge_file,flex_bg -G 256 -E resize="4290772992",lazy_journal_init -F
-mkfs_cmd = mke2fs -j -b 4096 -L mylustre:OST0000  -J size=400 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,huge_file,flex_bg -G 256 -E resize="4290772992",lazy_journal_init -F /dev/sdb1 10485504
-Writing CONFIGS/mountdata
+    mkfs_cmd = mke2fs -j -b 4096 -L mylustre:OST0000  -J size=400 -I 512 -i 69905 -q -O extents,uninit_bg,dir_nlink,quota,huge_file,flex_bg -G 256 -E resize="4290772992",lazy_journal_init -F /dev/sdb1 10485504
+    Writing CONFIGS/mountdata
 
-마운트 하기
 
-mkdir /mnt/ost1
-mount -t lustre /dev/sdb1 /mnt/ost1
-mount.lustre: increased /sys/block/sdb/queue/max_sectors_kb from 512 to 16384
-mount.lustre: change scheduler of /sys/block/sdb/queue/scheduler from cfq to deadline
+### 마운트 하기
 
-df -hT /mnt/ost1
-Filesystem     Type    Size  Used Avail Use% Mounted on
-/dev/sdb1      lustre   40G   50M   37G   1% /mnt/ost1
+    mkdir /mnt/ost1
+    mount -t lustre /dev/sdb1 /mnt/ost1
+    mount.lustre: increased /sys/block/sdb/queue/max_sectors_kb from 512 to 16384
+    mount.lustre: change scheduler of /sys/block/sdb/queue/scheduler from cfq to deadline
+
+    df -hT /mnt/ost1
+    Filesystem     Type    Size  Used Avail Use% Mounted on
+    /dev/sdb1      lustre   40G   50M   37G   1% /mnt/ost1
 
 이때 mds1 에서 988 포트 상태를 보면 세션이 연결된다.
-mds1# netstat -ant | grep 988
-tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN     
-tcp        0      0 192.168.56.120:988      192.168.56.121:1023     ESTABLISHED
-tcp        0      0 192.168.56.120:988      192.168.56.121:1021     ESTABLISHED
-tcp        0      0 192.168.56.120:988      192.168.56.121:1022     ESTABLISHED
+    mds1# netstat -ant | grep 988
+    tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN     
+    tcp        0      0 192.168.56.120:988      192.168.56.121:1023     ESTABLISHED
+    tcp        0      0 192.168.56.120:988      192.168.56.121:1021     ESTABLISHED
+    tcp        0      0 192.168.56.120:988      192.168.56.121:1022     ESTABLISHED
 
 
 ## 클라이언트 설치하기
 
-yum localinstall -y    \
-    lustre-client-2.10.1-1.el7.x86_64.rpm \
-    kmod-lustre-client-2.10.1-1.el7.x86_64.rpm 
+    yum localinstall -y    \
+        lustre-client-2.10.1-1.el7.x86_64.rpm \
+        kmod-lustre-client-2.10.1-1.el7.x86_64.rpm 
 
-modprobe lustre
-lsmod | egrep "lustre|lnet"
 
-mkdir /lustre
-mount -t lustre  mds1@tcp:/mylustre  /lustre
-df -hT /lustre
-Filesystem                   Type    Size  Used Avail Use% Mounted on
-192.168.56.120@tcp:/mylustre lustre   40G   50M   37G   1% /lustre
+    modprobe lustre
+    lsmod | egrep "lustre|lnet"
+
+    mkdir /lustre
+    mount -t lustre  mds1@tcp:/mylustre  /lustre
+    df -hT /lustre
+    Filesystem                   Type    Size  Used Avail Use% Mounted on
+    192.168.56.120@tcp:/mylustre lustre   40G   50M   37G   1% /lustre
+
 
 이때 mds1 의 988 포트를 보면 oss1 와 client1 과 각각 3개의 커넥션으로 연결
-mds1# netstat -ant | grep 988
-tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN     
-tcp        0      0 192.168.56.120:988      192.168.56.121:1023     ESTABLISHED
-tcp        0      0 192.168.56.120:988      192.168.56.122:1023     ESTABLISHED
-tcp        0      0 192.168.56.120:988      192.168.56.121:1021     ESTABLISHED
-tcp        0      0 192.168.56.120:988      192.168.56.121:1022     ESTABLISHED
-tcp        0      0 192.168.56.120:988      192.168.56.122:1021     ESTABLISHED
-tcp        0      0 192.168.56.120:988      192.168.56.122:1022     ESTABLISHED
+    mds1# netstat -ant | grep 988
+    tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN     
+    tcp        0      0 192.168.56.120:988      192.168.56.121:1023     ESTABLISHED
+    tcp        0      0 192.168.56.120:988      192.168.56.122:1023     ESTABLISHED
+    tcp        0      0 192.168.56.120:988      192.168.56.121:1021     ESTABLISHED
+    tcp        0      0 192.168.56.120:988      192.168.56.121:1022     ESTABLISHED
+    tcp        0      0 192.168.56.120:988      192.168.56.122:1021     ESTABLISHED
+    tcp        0      0 192.168.56.120:988      192.168.56.122:1022     ESTABLISHED
 
 이때 oss1 의 988 포트를 보면 mds1 과 client1 과 각각 3개의 커넥션으로 연결
-oss1# netstat -ant | grep 988
-tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN     
-tcp        0      0 192.168.56.121:1021     192.168.56.120:988      ESTABLISHED
-tcp        0      0 192.168.56.121:988      192.168.56.122:1021     ESTABLISHED
-tcp        0      0 192.168.56.121:1023     192.168.56.120:988      ESTABLISHED
-tcp        0      0 192.168.56.121:988      192.168.56.122:1022     ESTABLISHED
-tcp        0      0 192.168.56.121:988      192.168.56.122:1023     ESTABLISHED
-tcp        0      0 192.168.56.121:1022     192.168.56.120:988      ESTABLISHED
+
+    oss1# netstat -ant | grep 988
+    tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN     
+    tcp        0      0 192.168.56.121:1021     192.168.56.120:988      ESTABLISHED
+    tcp        0      0 192.168.56.121:988      192.168.56.122:1021     ESTABLISHED
+    tcp        0      0 192.168.56.121:1023     192.168.56.120:988      ESTABLISHED
+    tcp        0      0 192.168.56.121:988      192.168.56.122:1022     ESTABLISHED
+    tcp        0      0 192.168.56.121:988      192.168.56.122:1023     ESTABLISHED
+    tcp        0      0 192.168.56.121:1022     192.168.56.120:988      ESTABLISHED
 
 client1는 mds1과 oss1 과 각각 3개의 커넥션이 연결됨
-client1# netstat -ant | grep 988
-tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN     
-tcp        0      0 192.168.56.122:1021     192.168.56.121:988      ESTABLISHED
-tcp        0      0 192.168.56.122:1022     192.168.56.120:988      ESTABLISHED
-tcp        0      0 192.168.56.122:1022     192.168.56.121:988      ESTABLISHED
-tcp        0      0 192.168.56.122:1021     192.168.56.120:988      ESTABLISHED
-tcp        0      0 192.168.56.122:1023     192.168.56.121:988      ESTABLISHED
-tcp        0      0 192.168.56.122:1023     192.168.56.120:988      ESTABLISHED
+    client1# netstat -ant | grep 988
+    tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN     
+    tcp        0      0 192.168.56.122:1021     192.168.56.121:988      ESTABLISHED
+    tcp        0      0 192.168.56.122:1022     192.168.56.120:988      ESTABLISHED
+    tcp        0      0 192.168.56.122:1022     192.168.56.121:988      ESTABLISHED
+    tcp        0      0 192.168.56.122:1021     192.168.56.120:988      ESTABLISHED
+    tcp        0      0 192.168.56.122:1023     192.168.56.121:988      ESTABLISHED
+    tcp        0      0 192.168.56.122:1023     192.168.56.120:988      ESTABLISHED
 
 ## 재부팅 후에도 자동으로 마운트 되도록 하려면
 
 /etc/fstab 에 등록한다.
 
 mdt1 에서
-/dev/sdb1 /mnt/mdt1  lustre defaults,_netdev 0 0
+
+    /dev/sdb1 /mnt/mdt1  lustre defaults,_netdev 0 0
 
 oss1 에서
-/dev/sdb1 /mnt/ost1  lustre defaults,_netdev 0 0
+
+    /dev/sdb1 /mnt/ost1  lustre defaults,_netdev 0 0
 
 client1 에서
-mds1@tcp:/mylustre  /lustre  lustre defaults,_netdev 0 0
+
+    mds1@tcp:/mylustre  /lustre  lustre defaults,_netdev 0 0
 
 
 ## OSS2를 추가하기
