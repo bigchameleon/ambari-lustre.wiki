@@ -12,11 +12,8 @@ VirtualBox에서 가상서버로 리눅스 3대를 설치한다.
 바꾸는 방법:
 
 * grub 에서 바이오스장치이름을 네트워크 인터페이스 이름으로 사용하지 않겠다고 선언
-
 * /etc/default/grub 파일에서  GRUB_CMDLINE_LINUX 부분에 ‘net.ifnames=0 biosdevname=0’를 추가
-
 * grub2 재생성 ( grub2-mkconfig -o /boot/grub2/grub.cfg )
-
 * 네트워크 인터페이스 파일 변경 ( cd /etc/sysconfig/network-scripts/ ; mv ifcfg-enp0s3 ifcfg-eth0 )
 
 
@@ -43,30 +40,23 @@ systemctl  stop firewalld ;  systemctl  disable firewalld
 
 다음 주소에서 다운 받는다.
 
-https://wiki.hpdd.intel.com/display/PUB/Lustre+Releases
-
-https://downloads.hpdd.intel.com/public/lustre/
-
-https://downloads.hpdd.intel.com/public/e2fsprogs/ 
+  * https://wiki.hpdd.intel.com/display/PUB/Lustre+Releases
+  * https://downloads.hpdd.intel.com/public/lustre/
+  * https://downloads.hpdd.intel.com/public/e2fsprogs/ 
 
 lustre 최신 버전인 2.10.1 >> el7 >> server 또는 client >> RPMS >> x86_64 으로 차례대로 들어간다.
 
-다운로드 경로:
-
-https://downloads.hpdd.intel.com/public/lustre/lustre-2.10.1/el7/server/RPMS/x86_64/ 
-
-https://downloads.hpdd.intel.com/public/lustre/lustre-2.10.1/el7/client/RPMS/x86_64/ 
+* 다운로드 경로:
+    * https://downloads.hpdd.intel.com/public/lustre/lustre-2.10.1/el7/server/RPMS/x86_64/ 
+    * https://downloads.hpdd.intel.com/public/lustre/lustre-2.10.1/el7/client/RPMS/x86_64/ 
 
 e2fsprog 는 리눅스에서 파일시스템을 관리하기위한 툴로 최신 버전을 다운 받아 준다.
-
 1.42.13.wc6 >> sl7 >> RPMS >> x86_64 로 차례대로 들어간다.
 
-다운로드 경로:
-
-https://downloads.hpdd.intel.com/public/e2fsprogs/1.42.13.wc6/el7/RPMS/x86_64/
+* 다운로드 경로:
+    * https://downloads.hpdd.intel.com/public/e2fsprogs/1.42.13.wc6/el7/RPMS/x86_64/
 
 받은 파일을 lustre-2.10.1  폴더에 넣어둔다.
-
 
 ## 호스트 파일 설정하기
 
