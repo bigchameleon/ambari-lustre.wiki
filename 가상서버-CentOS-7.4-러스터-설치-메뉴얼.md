@@ -11,13 +11,13 @@ VirtualBox에서 가상서버로 리눅스 3대를 설치한다.
 
 바꾸는 방법:
 
-grub 에서 바이오스장치이름을 네트워크 인터페이스 이름으로 사용하지 않겠다고 선언
+* grub 에서 바이오스장치이름을 네트워크 인터페이스 이름으로 사용하지 않겠다고 선언
 
-/etc/default/grub 파일에서  GRUB_CMDLINE_LINUX 부분에 ‘net.ifnames=0 biosdevname=0’를 추가
+* /etc/default/grub 파일에서  GRUB_CMDLINE_LINUX 부분에 ‘net.ifnames=0 biosdevname=0’를 추가
 
-grub2 재 생성 ( grub2-mkconfig -o /boot/grub2/grub.cfg )
+* grub2 재생성 ( grub2-mkconfig -o /boot/grub2/grub.cfg )
 
-네트워크 인터페이스 파일 변경 ( cd /etc/sysconfig/network-scripts/ ; mv ifcfg-enp0s3 ifcfg-eth0 )
+* 네트워크 인터페이스 파일 변경 ( cd /etc/sysconfig/network-scripts/ ; mv ifcfg-enp0s3 ifcfg-eth0 )
 
 
 
