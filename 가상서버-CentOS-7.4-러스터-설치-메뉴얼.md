@@ -27,6 +27,7 @@ lustre 는 디폴트로 맨 첫번째 랜카드를 통하여 통신을 하다고
 ### MDS 와 OSS 에는 저장공간을 위한 두번째 하드디스크를 붙여준다.
 
 ​가상머신 설정 >> 저장소 >> SATA 컨트롤러에 하드디스크 추가 >> 새로 생성 >> ..
+![Add SATA Disk at Virtual Machine](https://github.com/bigchameleon/hello-world/raw/master/virtualbox-add%20disk1.png)
 
 ### selinux 는 호환이 안되므로 꺼준다.
 
