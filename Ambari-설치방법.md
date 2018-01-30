@@ -422,11 +422,20 @@ dfs.datanode.du.reserved 가 너무 작다는 것과, hive.tez.container.size �
 ![xxx](http://150.183.249.51/ambari/PICAB06.png)
 
 설치가 진행된다.
+
 ![xxx](http://150.183.249.51/ambari/PICAB27.png)
 
+설치가 완료됨
 
+![xxx](http://150.183.249.51/ambari/PIC3BB2.png)
 
+암바리 데시보드 화면
 
+![xxx](http://150.183.249.51/ambari/PIC3BC2.png)
+
+HDFS 서비스 페이지
+
+![xxx](http://150.183.249.51/ambari/PIC3BC3.png)
 
 
 
