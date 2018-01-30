@@ -321,7 +321,6 @@ http://localhost:8080/#/login
 
 Launch Install Wizard 버튼을 클릭하고, 설치할 클러스터 이름을 입력한다.
 ![xxx](http://150.183.249.51/ambari/PICA89C.png)
-![xxx](http://150.183.249.51/ambari/PICA8BC.png)
 
 설치할 HDP 스텍의 버전을 선택한다.
 ![xxx](http://150.183.249.51/ambari/PICA8DC.png)
