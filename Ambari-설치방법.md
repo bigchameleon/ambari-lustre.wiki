@@ -194,10 +194,10 @@ reboot
 
 ## 2. 암바리 서버 설치하기
 
-자세한 설치 방법은 당다음 링링클링크를 를 참참고  참고
-https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.4/bk_command-line-installation/content/ch_getting_ready_chapter.html
-https://docs.hortonworks.com/
-https://docs.hortonworks.com/HDPDocuments/Ambari-2.6.1.0/bk_ambari-installation/content/index.html 
+자세한 설치 방법은 다음 링크를 참고한다.
+- https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.4/bk_command-line-installation/content/ch_getting_ready_chapter.html
+- https://docs.hortonworks.com/
+- https://docs.hortonworks.com/HDPDocuments/Ambari-2.6.1.0/bk_ambari-installation/content/index.html 
 
 ```
 wget -O /etc/yum.repos.d/ambari.repo \
