@@ -203,9 +203,9 @@ reboot
 ```
 wget -O /etc/yum.repos.d/ambari.repo \
   http://public-repo-1.hortonworks.com/ambari/centos7/2.x/updates/2.6.0.0/ambari.repo 
-
-yum repolist
 ```
+
+레포지 터리가 추가 되었는지 확인한다.
 
 ```
 [root@node1 ~]# yum repolist
@@ -216,28 +216,28 @@ Loading mirror speeds from cached hostfile
  * base: data.nicehosting.co.kr
  * extras: data.nicehosting.co.kr
  * updates: data.nicehosting.co.kr
-repo id                                            repo name                                                                   status
-ambari-2.6.0.0                                     ambari Version - ambari-2.6.0.0                                                12
-base/7/x86_64                                      CentOS-7 - Base                                                             9,591
-extras/7/x86_64                                    CentOS-7 - Extras                                                             329
-updates/7/x86_64                                   CentOS-7 - Updates                                                          1,909
+repo id                                       repo name                                                     status
+ambari-2.6.0.0                                ambari Version - ambari-2.6.0.0                                   12
+base/7/x86_64                                 CentOS-7 - Base                                                9,591
+extras/7/x86_64                               CentOS-7 - Extras                                                329
+updates/7/x86_64                              CentOS-7 - Updates                                             1,909
 repolist: 11,841
 ```
+
+암바리 서버를 시작한다.
 
 ```
 yum  install -y   ambari-server
 ```
 
-```
-ambari-server setup
-```
+서버 셋업을 진행한다.
 ```
 # ambari-server setup
 Using python  /usr/bin/python
 Setup ambari-server
 Checking SELinux...
 SELinux status is 'disabled'
-Customize user account for ambari-server daemon [y/n] (n)? n
+Customize user account for ambari-server daemon [y/n] (n)? `n`
 Adjusting ambari-server permissions and ownership...
 Checking firewall status...
 Checking JDK...
