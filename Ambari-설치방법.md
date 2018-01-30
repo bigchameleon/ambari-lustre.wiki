@@ -199,6 +199,7 @@ reboot
 - https://docs.hortonworks.com/
 - https://docs.hortonworks.com/HDPDocuments/Ambari-2.6.1.0/bk_ambari-installation/content/index.html 
 
+먼저 레포지터리 파일을 다운로드하여 `/etc/yum.repos.d` 폴더에 넣어준다.
 ```
 wget -O /etc/yum.repos.d/ambari.repo \
   http://public-repo-1.hortonworks.com/ambari/centos7/2.x/updates/2.6.0.0/ambari.repo 
