@@ -152,7 +152,7 @@ for host in node2 node3 node4 node5 ; do  scp /etc/selinux/config $host:/etc/sel
 for host in node2 node3 node4 node5 ; do ssh $host setenforce 0 ; done
 ```
 
-시간동기화를 위해 ntp 서비스를 설치한다.
+시간 동기화를 위해 ntp 서비스를 설치한다.
 ```
 for host in node1 node2 node3 node4 node5 ;
 do
@@ -215,11 +215,11 @@ Loading mirror speeds from cached hostfile
  * base: data.nicehosting.co.kr
  * extras: data.nicehosting.co.kr
  * updates: data.nicehosting.co.kr
-repo id                                                      repo name                                                                   status
-ambari-2.6.0.0                                               ambari Version - ambari-2.6.0.0                                                12
-base/7/x86_64                                                CentOS-7 - Base                                                             9,591
-extras/7/x86_64                                              CentOS-7 - Extras                                                             329
-updates/7/x86_64                                             CentOS-7 - Updates                                                          1,909
+repo id                                            repo name                                                                   status
+ambari-2.6.0.0                                     ambari Version - ambari-2.6.0.0                                                12
+base/7/x86_64                                      CentOS-7 - Base                                                             9,591
+extras/7/x86_64                                    CentOS-7 - Extras                                                             329
+updates/7/x86_64                                   CentOS-7 - Updates                                                          1,909
 repolist: 11,841
 ```
 
