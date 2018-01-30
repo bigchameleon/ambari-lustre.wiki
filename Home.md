@@ -9,3 +9,5 @@ Simple Test.
 [[Hortonworks Sandbox 사용해보기]]
 
 [[Vagrant 시작하기]]
+
+[[Ambari 설치방법]]
