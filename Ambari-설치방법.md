@@ -320,9 +320,13 @@ http://localhost:8080/#/login
 ![암바리 로그인 화면](http://150.183.249.51/ambari/PICA85C.png)
 
 Launch Install Wizard 버튼을 클릭하고, 설치할 클러스터 이름을 입력한다.
+
 ![xxx](http://150.183.249.51/ambari/PICA89C.png)
 
+![xxx](http://150.183.249.51/ambari/PICA8BC.png)
+
 설치할 HDP 스텍의 버전을 선택한다.
+
 ![xxx](http://150.183.249.51/ambari/PICA8DC.png)
 
 암바리 버전에 따라 지원되는 HDP 스택 버전은 https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.6.2/bk_support-matrices/content/ch_matrices-ambari.html 를 참고할 것
