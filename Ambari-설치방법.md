@@ -386,36 +386,51 @@ DataNode는 2,3,4,5에 전부다 설치하고, NodeManager와 RegionServer는 no
 먼저 HDFS 에 보면 NameNode directories 가 있고, Can't start with 'home(s)' 라고 경고가 표시된다.
 /home 으로 시작하는 설정을 삭제한다.
 DataNode 도 마찬가지로 /home 으로 시작하는 설정을 삭제한다.
+
 **변경전**
+
 ![xxx](http://150.183.249.51/ambari/PICAA11.png)
+
 **변경후**
+
 ![xxx](http://150.183.249.51/ambari/PICAA31.png)
 
 다음으로 YARN 서비스의 경우도 빨간색으로 표시된 부분을 보면
 yarn.nodemanager.local-dirs 설정에서 /home 으로 시작되는 설정이 들어가 있으므로 지워준다.
+
 **변경전**
+
 ![xxx](http://150.183.249.51/ambari/PICAA52.png)
+
 **변경후**
+
 ![xxx](http://150.183.249.51/ambari/PICAA62.png)
 
 Hive 서비스의 경우 Database Password 란이 비어 있으므로 패스워드를 설정해 준다.
+
 ![xxx](http://150.183.249.51/ambari/PICAA73.png)
 
 Oozie 도 마찬가지로 Database Password 를 채워준다.
+
 ![xxx](http://150.183.249.51/ambari/PICAA93.png)
 
 Ambari Metrics 서비스도 마찬가지임
+
 ![xxx](http://150.183.249.51/ambari/PICAAA4.png)
 
 SmartSense 도 마찬가지임
+
 ![xxx](http://150.183.249.51/ambari/PICAAB4.png)
 
 빨간색 아이콘이 없이 모두 해결되었다면 Next 를 진행한다.
+
 ![xxx](http://150.183.249.51/ambari/PICAAC5.png)
 
 설정에 문제가 있을 경우 그림과 같이 표시된다. 
 dfs.datanode.du.reserved 가 너무 작다는 것과, hive.tez.container.size 가 최소 512MB가 되어야 된다는 내용인데 무시하고 그대로 진행한다.
+
 ![xxx](http://150.183.249.51/ambari/PICAAE5.png)
+
 ![xxx](http://150.183.249.51/ambari/PICAAF6.png)
 
 설치를 진행하기 전에 입력한 내용을 확인한다.
@@ -436,6 +451,4 @@ dfs.datanode.du.reserved 가 너무 작다는 것과, hive.tez.container.size �
 HDFS 서비스 페이지
 
 ![xxx](http://150.183.249.51/ambari/PIC3BC3.png)
-
-
 
