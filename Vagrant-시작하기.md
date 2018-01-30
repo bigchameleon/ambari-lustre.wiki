@@ -16,7 +16,7 @@ rpm -ivh vagrant_2.0.1_x86_64.rpm
 
 - 설치가 되었다면, vagrant 를 실행하면 간단한 도움말을 볼 수 있다.
 
-```sh
+```
 # vagrant
 Usage: vagrant [options] <command> [<args>]
 
