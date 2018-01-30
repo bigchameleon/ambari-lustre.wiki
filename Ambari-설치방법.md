@@ -311,6 +311,9 @@ Ambari Server running
 Found Ambari Server PID: 4062 at: /var/run/ambari-server/ambari-server.pid
 ```
 
+## 3. 암바리웹을 이용하여 하둡 클러스터 설치하기
+
+
 Ambari Server 가 정상적으로 실행되었다면 8080 포트로 접속하여 웹 인터페이스에 접속할 수 있다.
 http://localhost:8080/#/login
 
