@@ -8,6 +8,6 @@ Simple Test.
 
 [[Hortonworks Sandbox 사용해보기]]
 
-[[Vagrant 시작하기]]
+[[Vagrant 시작하기]] (2018.1.29)
 
-[[Ambari 설치방법]]
+[[Ambari 설치방법]] (2018.1.29)
