@@ -4,7 +4,7 @@ Simple Test.
 
 [[lustre 개요]]
 
-[[가상서버 CentOS 7.4 러스터 설치 메뉴얼]]
+[[가상서버 CentOS 7.4 러스터 설치 메뉴얼]] (2017.11.24)
 
 [[Hortonworks Sandbox 사용해보기]]
 
