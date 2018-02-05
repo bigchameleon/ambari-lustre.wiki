@@ -1,6 +1,7 @@
 # 가상서버에 러스터(lustre) 파일시스템 설치
 
 2018년 2월 5일
+
 sangwan@kisti.re.kr
 
 본 문서에서는 호스트 OS 로 Fedora1 리눅스 + Virtual Box 5.1 환경에서 CentOS 7 VM 을 이용하여 Lustre 파일시스템을 구성하여 본다.
@@ -118,20 +119,20 @@ Size on disk:   2 MBytes
 Encryption:     disabled
 ```
 
-만들어진 VDI 이미지를 위에서 만든 VM에 붙이기 위해서는 storageattack 명령을 이용한다.
-그 전에 closemedium 을 실행하여 VirtualBox 의 Media manager에 등록된 항목을 삭제하고, 파일만 남겨둔 상태여야 한다.
+만들어진 VDI 이미지를 위에서 만든 VM에 붙이기 위해서는 `storageattach` 명령을 이용한다.
+그 전에 `closemedium` 을 실행하여 VirtualBox 의 Media manager에 등록 정보를 삭제하고, 파일만 남겨둔 상태여야 한다.
 
 ```
 # vboxmanage closemedium  disk $vdi_uuid  
 # vboxmanage  storageattach   lustre-server-node-base --storagectl SATA --port 1 --device 0 --type hdd --medium ./disk.vdi
 ```
 
-만일 closemedium을 해주지 않으면 다음과 같은 에러가 발생된다.
+> 만일 closemedium을 해주지 않으면 다음과 같은 에러가 발생된다.
 ```
 VBoxManage: error: Cannot register the hard disk '/home/root/vagrant_boxes/luster_vm/./disk.vdi' {3509996e-e902-47fc-8ebe-15ae0611d5ba} because a hard disk '/home/root/vagrant_boxes/luster_vm/disk.vdi' with UUID {3509996e-e902-47fc-8ebe-15ae0611d5ba} already exists
 ```
 
-디스크가 추가 되었는지 확인하기위해 showvminfo 명령을 실행한다. SATA 디스크가 추가된 것을 확인할 수 있다.
+디스크가 추가 되었는지 확인하기위해 `showvminfo` 명령을 실행한다. SATA 디스크가 추가된 것을 확인할 수 있다.
 
 ```
 # vboxmanage showvminfo  lustre-server-node-base
@@ -149,6 +150,7 @@ SATA (1, 0): /home/root/vagrant_boxes/luster_server_base/./disk.vdi (UUID: 25782
 ```
 
 이제 VM을 다시 실행하여 디스크가 인식이 되는지 확인한다.
+
 ```
 # vagrant status
 Current machine states:
@@ -169,8 +171,10 @@ I/O size (minimum/optimal): 512 bytes / 512 bytes
 ```
 
 fdisk 로 두번째 하드디스크인 /dev/sdb 가 인식된것을 확인되었다.
+
 이 VM을 다시 vagrant box로 패키징 하기 위해서는 셧다운 시키기 전에 vagrant 계정에  insecure keypair 를 다시 설치를 해 준다.
-insecure keypair 에 대한 정보는 여기 (https://github.com/mitchellh/vagrant/tree/master/keys) 에서 얻을 수 있다.
+
+insecure keypair 에 대한 정보는 [여기](https://github.com/mitchellh/vagrant/tree/master/keys) 에서 얻을 수 있다.
 
 ```
 [vagrant@lustre-server-node-base ~]$
@@ -369,14 +373,14 @@ OSS1 노드도 동일하게 작업한다. (터미널을 동시에 띄워 놓고 
 
 firewall 서비스는 중지하여 준다.
 ```
-systemctl  stop firewalld ;  systemctl  disable firewalld
-systemctl  status  firewalld
+# systemctl  stop firewalld ;  systemctl  disable firewalld
+# systemctl  status  firewalld
 ```
 
 debuginfo 와 devel 패키지를 제외한 나머지를 다 설치함
 
 ```
-#  cd  /root/lustre-2.10.1
+# cd  /root/lustre-2.10.1
 # yum localinstall -y \
    e2fsprogs-1.42.13.wc6-7.el7.x86_64.rpm \
    e2fsprogs-libs-1.42.13.wc6-7.el7.x86_64.rpm \
@@ -455,27 +459,28 @@ e2fsprogs-1.42.13.wc6-7.el7.x86_64
 
 재부팅전 커널 버전 확인
 ```
-uname -r
+# uname -r
 3.10.0-514.el7.x86_64
 ```
 
 서버를 재부팅한다.
 ```
-reboot
+# reboot
 ```
 
 재부팅후 커널 버전을 확인한다. 러스터용으로 빌드된 커널이 확인되어야 한다.
 ```
-uname -r
+# uname -r
 3.10.0-693.2.2.el7_lustre.x86_64
 ```
 
 커널이 자동 업데이트 되지 않도록 yum.conf 에 exclude 규칙을 넣어준다.
 ```
-echo "exclude=kernel*" >> /etc/yum.conf
+# echo "exclude=kernel*" >> /etc/yum.conf
 ```
 
-LNET 설정
+##### 4.1 LNET 설정
+
 상세한 설정 방법은 다음 사이트를 참고 
  - http://wiki.lustre.org/Dynamic_LNet_Configuration_and_lnetctl 
 
@@ -502,10 +507,12 @@ LNET configured
 Lustre version: 2.10.1
 ```
 
-참고 : lctl --list-commands
+> 참고 : lctl --list-commands
 
-다음과 같이 네트워크 현재 상태를 조회해 보면 tcp 로 VM의 첫번째 NIC인 10.0.2.15가 설정된 것을 알수 있다.
+다음과 같이 네트워크 현재 상태를 조회해 보면 tcp 로 VM의 첫번째 NIC인 10.0.2.15가 설정된 것을 알 수 있다.
+
 VirtualBox에서 사용하는 첫번째 NIC은 NAT용으로 내부 네트워크간 연결이 안되므로, 두번째 NIC을 사용하도록 변경해 주어야 한다.
+
 ```
 # lnetctl net show
 net:
@@ -523,7 +530,7 @@ net:
 ```
 
 tcp net만 조회하려면 다음과 같이 한다.
-아래 두 명령은 동일하다.
+아래 두 명령은 동일하다. (tcp 와 cp0는 동일)
 ```
 # lnetctl net show --net tcp
 # lnetctl net show --net tcp0
@@ -534,7 +541,7 @@ net:
           status: up
 ```
 
-상세한 내용을 보고 싶다면 --verbose 옵션을 이용한다.
+상세한 내용을 보고 싶다면 `--verbose` 옵션을 이용한다.
 
 ```
 # lnetctl net show --net tcp0 --verbose
@@ -558,10 +565,11 @@ net:
           CPT: "[0]"
 ```
 
-해당 NID를 삭제한다.
+NID를 바꾸기 위해 먼저 해당 NID를 삭제한다.
 
 ```
 # lnetctl net del --net tcp
+
 # lnetctl net show
 net:
     - net type: lo
@@ -573,6 +581,7 @@ net:
 두번째 NIC 인 enp0s8을 추가한다.
 ```
 # lnetctl net add --net tcp0 --if enp0s8 --peer-timeout 180 --peer-credits 8
+
 # lnetctl net show
 net:
     - net type: lo
@@ -587,12 +596,14 @@ net:
               0: enp0s8
 ```
 
-NID 리스트를 조회
+NID 리스트를 조회하면 IP가 변경된 것을 알 수 있다.
 
 ```
 # lctl list_nids
 192.168.56.111@tcp
 ```
+
+네트워크의 통계 정보 조회하기
 
 ```
 # lnetctl stats show
@@ -612,7 +623,7 @@ statistics:
 
 여기까지 OSS1 노드도 동일하게 작업한다.
 
-#### MDS 파일 시스템 만들어 주기
+##### 4.2. MDS 파일 시스템 만들어 주기
 
 커널 모듈 올려주기
 ```
@@ -672,7 +683,7 @@ Filesystem     Type    Size  Used Avail Use% Mounted on
 tcp        0      0 0.0.0.0:988             0.0.0.0:*               LISTEN   
 ```
 
-#### OST 파일 시스템 만들어 주기
+##### 4.3. OST 파일 시스템 만들어 주기
 
 커널 모듈 올려주기
 ```
@@ -693,7 +704,8 @@ OST 커널 모듈 올려주기
 insmod /lib/modules/3.10.0-693.2.2.el7_lustre.x86_64/extra/lustre/fs/ost.ko 
 ```
 
-#### OST 파일 시스템 만들기
+##### 4.4. OST 파일 시스템 만들기
+
 ```
 # export MDS_NODE_IP=192.168.56.111
 # mkfs.lustre --fsname=mylustre --ost  --mgsnode=$MDS_NODE_IP@tcp --index=0 --reformat /dev/sdb
@@ -744,6 +756,7 @@ tcp        0      0 192.168.56.111:988      192.168.56.112:1021     ESTABLISHED
 ### 5. 클라이언트 설치하기
 
 러스터 서버는 준비가 되었으므로 이제 클라이언트를 설치해 보자.
+
 centos7 VM으로 다음과 같이 만들어 준다.
 
 ```
@@ -804,7 +817,7 @@ end
 # uname -r
 3.10.0-514.el7.x86_64
 
-( cd /lib/modules ; ls  )
+# ( cd /lib/modules ; ls  )
 3.10.0-514.el7.x86_64  3.10.0-693.17.1.el7.x86_64  3.10.0-693.2.2.el7.x86_64
 ```
 
@@ -817,14 +830,14 @@ modprobe: ERROR: could not insert 'lustre': Unknown symbol in module, or unknown
 ```
 
 kmod-lustre-client 패키지와 매치되는 커널은 3.10.0-693.2.2.el7.x86_64 이나 현재 커널 버전은 3.10.0-514.el7.x86_64 으로 맞지 않음
-- 러스터 커널 3.10.0-693.2.2.el7.x86_64 
-- 현재 커널   3.10.0-514.el7.x86_64 
+- 러스터 커널 `3.10.0-693.2.2.el7.x86_64`
+- 현재 커널   `3.10.0-514.el7.x86_64`
 
 따라서, 인터넷에서 해당 버전의 커널을 찾아 다운로드 받는다.
+
 다운로드 받은곳: https://centos.pkgs.org/7/centos-updates-x86_64/kernel-3.10.0-693.2.2.el7.x86_64.rpm.html
-```
+
 wget http://mirror.centos.org/centos/7/updates/x86_64/Packages/kernel-3.10.0-693.2.2.el7.x86_64.rpm
-```
 
 커널 설치 및 재부팅후 커널 버전을 확인
 ```
@@ -950,9 +963,9 @@ statistics:
     drop_length: 0
 ```
 
-### 6. 시스템을 재부팅한 후에는
+### 6. 시스템을 재부팅한 후
 
-mds1과 oss1에서 다음과 같이 실행한다.
+시스템을 재부팅한 후에 다시 마운트를 하려면 mds1, oss1, client 에서 다음과 같이 작업한다.
 
 ```
 mds1#
