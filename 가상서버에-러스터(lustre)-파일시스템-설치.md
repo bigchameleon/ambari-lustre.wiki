@@ -200,7 +200,7 @@ id: vboxadd: no such user
 ```
 
 여기까지 작업한 후 box 파일로 export 시킨다.
-아래에서 알수 있는 것 처럼 box 파일안에 추가된 xxxxx까지 포함되어 있는 것을 알 수 있다.
+아래에서 알수 있는것 처럼 box 파일안에 추가된 추가된 디스크까지 포함되어 있는 것을 알 수 있다.
 
 ```
 # vagrant package --base lustre-server-node-base  --output lustre-server-node-base.box
