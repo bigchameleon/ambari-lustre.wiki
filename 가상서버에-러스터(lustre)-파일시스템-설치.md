@@ -351,8 +351,8 @@ libuutil1-0.7.1-1.el7.x86_64.rpm
 
 다운로드 폴더를 위에서 만든 VM안으로 복사해 준다.
 ```
-scp -r lustre-2.10.1  root@192.168.56.111:/root/
-scp -r lustre-2.10.1  root@192.168.56.112:/root/
+# scp -r lustre-2.10.1  root@192.168.56.111:/root/
+# scp -r lustre-2.10.1  root@192.168.56.112:/root/
 ```
 
 ### 4. MDS와 OSS 서버 설치
@@ -479,7 +479,7 @@ e2fsprogs-1.42.13.wc6-7.el7.x86_64
 # echo "exclude=kernel*" >> /etc/yum.conf
 ```
 
-##### 4.1 LNET 설정
+##### 4.1. LNET 설정
 
 상세한 설정 방법은 다음 사이트를 참고 
  - http://wiki.lustre.org/Dynamic_LNet_Configuration_and_lnetctl 
@@ -530,7 +530,7 @@ net:
 ```
 
 tcp net만 조회하려면 다음과 같이 한다.
-아래 두 명령은 동일하다. (tcp 와 cp0는 동일)
+아래 두 명령은 동일하다. (tcp 와 tcp0는 동일)
 ```
 # lnetctl net show --net tcp
 # lnetctl net show --net tcp0
